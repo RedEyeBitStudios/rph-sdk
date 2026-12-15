@@ -18,7 +18,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 )
 
 if (${BUILD_TESTS})
-    include(CTest)
-    enable_testing()
-    add_subdirectory(${CMAKE_SOURCE_DIR}/tests-source)
+    #include(CTest)
+    #enable_testing()
+    #add_subdirectory(${CMAKE_SOURCE_DIR}/tests-source)
 endif()

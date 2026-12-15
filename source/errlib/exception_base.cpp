@@ -28,7 +28,7 @@ std::string ExceptionBase::getLocaleByCode(const uint32 code)
 	const auto locale = rdn::locale::SystemLocale().get();
 
 	tinyxml2::XMLDocument document;
-	const auto env_var = std::getenv("RDN_SDK_PATH");
+	const auto env_var = std::getenv("RPH_SDK_PATH");
 	const auto path = std::format("{}/locales/errlib.xml", env_var);
 	assert(std::filesystem::exists(path.data()));
 	document.LoadFile(path.data());

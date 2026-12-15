@@ -1,8 +1,0 @@
-message("${CMAKE_PROJECT_NAME} v${CMAKE_PROJECT_VERSION}")
-message("Target properties:")
-message("- Compile target: ${RDN_SYSTEM_NAME}-${CMAKE_SYSTEM_PROCESSOR}")
-if (${RDN_SUPPORTED_GRAPHICAL_BACKEND_VULKAN})
-    message("- Graphical backend Vulkan support: Yes")
-else()
-    message("- Graphical backend Vulkan support: No")
-endif()

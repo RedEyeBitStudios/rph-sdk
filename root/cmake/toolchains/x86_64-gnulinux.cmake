@@ -1,17 +1,14 @@
-set(RDN_COMPILE_TARGET x86_64-pc-linux-gnu)
-set(RDN_SYSTEM_NAME "GNU/Linux")
-set(RDN_TARGET_CPU bdver1)
-#set(RDN_COMPILE_FLAGS "-target ${RDN_COMPILE_TARGET} -march=${RDN_TARGET_CPU} -mtune=${RDN_TARGET_CPU}")
-set(RDN_COMPILE_FLAGS "-march=${RDN_TARGET_CPU} -mtune=${RDN_TARGET_CPU}")
+set(SYSTEM_NAME "GNU/Linux")
+
+# Expected to run on every AMD CPU starting from Vishera and Intel CPU starting on Haswell
+set(COMPILATION_FLAGS -mfma -mpclmul -mf16c)
 
 set(CMAKE_SYSTEM_NAME "Linux")
 set(CMAKE_SYSTEM_PROCESSOR "x86_64")
 set(CMAKE_CXX_COMPILER "x86_64-pc-linux-gnu-g++")
-set(CMAKE_CXX_FLAGS ${RDN_COMPILE_FLAGS})
 set(CMAKE_C_COMPILER "x86_64-pc-linux-gnu-gcc")
-set(CMAKE_C_FLAGS ${RDN_COMPILE_FLAGS})
+add_compile_options(${COMPILATION_FLAGS})
 
-set(RDN_SUPPORTED_GRAPHICAL_BACKEND_VULKAN 1)
 # 6.12 GNU/Linux kernel is required due to io_uring support.
-set(RDN_TARGET_KERNEL_REQUIREMENT_VERSION_MAJOR 6)
-set(RDN_TARGET_KERNEL_REQUIREMENT_VERSION_MINOR 12)
+set(SYSTEM_TARGET_KERNEL_REQUIREMENT_VERSION_MAJOR 6)
+set(SYSTEM_TARGET_KERNEL_REQUIREMENT_VERSION_MINOR 12)

@@ -9,7 +9,7 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 message("Testing compiler C++ features...")
 include(CheckCXXSourceCompiles)
-file(GLOB_RECURSE CPP_COMPILER_CHECKS "$ENV{RDN_SDK_PATH}/cmake/compiler_checks/*.cpp")
+file(GLOB_RECURSE CPP_COMPILER_CHECKS "$ENV{RPH_SDK_PATH}/cmake/cpp-tests/*.cpp")
 foreach(CPP_CHECK ${CPP_COMPILER_CHECKS})
     cmake_path(GET CPP_CHECK FILENAME CPP_CHECK_TITLE)
     cmake_path(REMOVE_EXTENSION CPP_CHECK_TITLE OUTPUT_VARIABLE CPP_CHECK_TITLE)

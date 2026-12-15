@@ -1,17 +1,14 @@
 cmake_minimum_required(VERSION 3.30)
 
 set(ROOT_DIR ${CMAKE_SOURCE_DIR}/root)
-include(${ROOT_DIR}/cmake/general.cmake)
 
-project(rdn-sdk LANGUAGES CXX VERSION ${RDN_SDK_VERSION_MAJOR}.${RDN_SDK_VERSION_MINOR}.${RDN_SDK_VERSION_HOTFIX})
+include("$ENV{RPH_SDK_PATH}/cmake/info.cmake")
+project(rph-sdk LANGUAGES CXX VERSION 0.0.2)
+include("$ENV{RPH_SDK_PATH}/cmake/cpp.cmake")
+
 
 option(BUILD_TESTS ON)
 
-if (${RDN_SUPPORTED_GRAPHICAL_BACKEND_VULKAN})
-    include(${ROOT_DIR}/cmake/graphical_backend/vulkan.cmake)
-endif()
-include(${ROOT_DIR}/cmake/target_properties.cmake)
-include(${ROOT_DIR}/cmake/compiler_checks/cpp.cmake)
 message(STATUS "BUILD_TESTS: ${BUILD_TESTS}")
 
 include_directories(${ROOT_DIR}/include)

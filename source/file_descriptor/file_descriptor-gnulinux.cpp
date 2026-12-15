@@ -23,8 +23,8 @@ void FileDescriptor::open(const std::string_view path, const ModeIO mode)
 #ifndef _NDEBUG
 	if (mode.checkFlag(E_ModeIO::CREATE_AT_ACCESS))
 	{
-		assert(!std::filesystem::exists(path.data()));
 		assert(mode.checkFlag(E_ModeIO::WRITE_ONLY));
+		assert(!std::filesystem::exists(path.data()));
 	}
 #endif
 

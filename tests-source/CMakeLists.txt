@@ -17,7 +17,7 @@ function(GenerateUnitTest TEST_NAME)
     )
     add_dependencies(${TEST_NAME} ${TARGET_UTILITY})
     add_test(NAME ${TEST_NAME} COMMAND ${TEST_NAME})
-    set_property(TEST ${TEST_NAME} PROPERTY ENVIRONMENT RDN_SDK_PATH=$ENV{RDN_SDK_PATH})
+    set_property(TEST ${TEST_NAME} PROPERTY ENVIRONMENT RPH_SDK_PATH=$ENV{RPH_SDK_PATH})
     set_property(TEST ${TEST_NAME} PROPERTY WORKING_DIRECTORY ${RT_DIR})
 endfunction()
 

@@ -1,4 +1,6 @@
 # RPH SDK
+## Description
+Redona Platform Helper provides some classes that implement such platform dependent stuff. Additionally contains some commons such as necessary CMake modules.
 ## Structure of project
 - `old_code/include` headers files with code from previous iteration of SDK
 - `old_code/source` source files with code from previous iteration of SDK

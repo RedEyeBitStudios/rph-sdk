@@ -26,7 +26,7 @@ namespace rph
 		~Exception() override = default;
 
 		[[nodiscard]] const char* what() const noexcept override;
-		[[nodiscard]] std::string_view id() const noexcept;
+		[[nodiscard]] constexpr std::string_view id() const noexcept;
 	};
 
 	template<std::array<char, 50> EXCEPTION_ID>

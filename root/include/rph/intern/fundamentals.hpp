@@ -23,3 +23,7 @@ using psize     = size_t;
 
 #define RPH_SDK_VERSION_1_0 1
 
+namespace rph
+{
+
+}

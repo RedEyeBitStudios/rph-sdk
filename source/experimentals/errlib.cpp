@@ -12,43 +12,54 @@ using rph::Exception;
 
 Exception::Exception(std::string_view id, const IF_Exception& info) : code(id)
 {
-	const auto lang = rph::LanguageLocale::detect();
-	const std::string $RPH_SDK_PATH = std::getenv("RPH_SDK_PATH") == nullptr ? "" : std::getenv("RPH_SDK_PATH");
-	const std::string path = std::format("{}/locales/errlib.xml", $RPH_SDK_PATH);
+	this->message = "<null-msg>";
+	const auto path = std::format("{}/locales/errlib.xml", rph::env::RPH_SDK_PATH.value_or(""));
+	tinyxml2::XMLDocument doc;
 
-	if (std::filesystem::exists(path.data()))
+	// All validation of locale XML will be done by external tool. There is no option to return null pointer in any case by XMLDocument.
+	try
 	{
-		tinyxml2::XMLDocument doc;
-		doc.LoadFile(path.data());
-
-		auto entry = doc.RootElement()->FirstChildElement(this->id().data());
-
-		auto localized_msg_entry = entry->FirstChildElement(static_cast<std::string>(lang).c_str());
-		if (localized_msg_entry == nullptr)
+		if (doc.LoadFile(path.c_str()) == tinyxml2::XML_SUCCESS)
 		{
-			localized_msg_entry = entry->FirstChildElement(static_cast<std::string>(rph::E_LanguageLocales::EN).c_str());
+			// Every XML must have <root> of tree.
+			assert(doc.RootElement() != nullptr);
+
+			const auto lang = rph::LanguageLocale::detect();
+			const auto entry = doc.RootElement()->FirstChildElement(this->id().data());
+
+			// Locale XML MUST contain id of exception.
+			assert(entry != nullptr);
+
+
+			auto localized_msg_entry = entry->FirstChildElement(static_cast<std::string>(lang).c_str());
+			if (localized_msg_entry == nullptr)
+			{
+				// Every XML MUST have at least EN translation. If no, developers must
+				localized_msg_entry = entry->FirstChildElement(static_cast<std::string>(rph::E_LanguageLocales::EN).c_str());
+				assert(localized_msg_entry != nullptr);
+			}
+
+			assert(localized_msg_entry->GetText() != nullptr);
+			this->message = std::format
+			(
+				"{}{}{}",
+				info.pre_msg,
+				localized_msg_entry->GetText(),
+				info.post_msg
+			);
 		}
-
-		assert(localized_msg_entry->GetText() != nullptr);
-		this->message = std::format
-		(
-			"{}{}{}",
-			info.pre_msg,
-			localized_msg_entry->GetText(),
-			info.post_msg
-		);
 	}
-	else
+	catch (const std::exception&)
 	{
-		this->message = "Invalid message";
+		this->message = "<null-msg>";
+		return;
 	}
-}
 
-std::string_view Exception::id() const noexcept
+}
+constexpr std::string_view Exception::id() const noexcept
 {
 	return this->code;
 }
-
 const char* Exception::what() const noexcept
 {
 	return this->message.c_str();

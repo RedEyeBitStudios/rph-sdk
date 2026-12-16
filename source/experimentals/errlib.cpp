@@ -23,8 +23,13 @@ Exception::Exception(std::string_view id, const IF_Exception& info) : code(id)
 		doc.LoadFile(path.data());
 
 		auto entry = doc.RootElement()->FirstChildElement(this->id().data());
+
 		auto localized_msg_entry = entry->FirstChildElement(static_cast<std::string>(lang).c_str());
-		assert(localized_msg_entry != nullptr);
+		if (localized_msg_entry == nullptr)
+		{
+			localized_msg_entry = entry->FirstChildElement(static_cast<std::string>(rph::E_LanguageLocales::EN).c_str());
+		}
+
 		assert(localized_msg_entry->GetText() != nullptr);
 		this->message = std::format
 		(

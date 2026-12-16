@@ -25,8 +25,7 @@ namespace rph
 
 		Exception(std::string_view id, const IF_Exception& info) : code(id)
 		{
-
-			// TODO: Use something that allows to query localized message.
+			// TODO: Use something that allows to query localized message: PR-15122026/2
 			const std::string localized_msg = "";
 			const std::string target_msg = std::format
 			(

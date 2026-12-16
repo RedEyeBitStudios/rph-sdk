@@ -12,7 +12,6 @@ using rph::Exception;
 
 Exception::Exception(std::string_view id, const IF_Exception& info) : code(id)
 {
-	// TODO: Use something that allows to query localized message: PR-15122026/2
 	const auto lang = rph::LanguageLocale::detect();
 	const std::string $RPH_SDK_PATH = std::getenv("RPH_SDK_PATH") == nullptr ? "" : std::getenv("RPH_SDK_PATH");
 	const std::string path = std::format("{}/locales/errlib.xml", $RPH_SDK_PATH);

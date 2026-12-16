@@ -6,9 +6,11 @@ include("${ROOT_DIR}/cmake/info.cmake")
 project(rph LANGUAGES CXX VERSION ${RPH_SDK_VERSION_MAJOR}.${RPH_SDK_VERSION_MINOR}.${RPH_SDK_VERSION_HOTFIX})
 include("${ROOT_DIR}/cmake/cpp.cmake")
 
-option(BUILD_TESTS ON)
+option(BUILD_TESTS "Enables building unit tests." ON)
+option(BUILD_EXPERIMENTALS "Enables building features that are not currently merged into stable branch." ON)
 
 message(STATUS "BUILD_TESTS: ${BUILD_TESTS}")
+message(STATUS "BUILD_EXPERIMENTALS: ${BUILD_EXPERIMENTALS}")
 
 include_directories(${ROOT_DIR}/include)
 
@@ -17,8 +19,12 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 
 )
 
+if (${BUILD_EXPERIMENTALS})
+    add_subdirectory("source/experimentals")
+endif()
+
 if (${BUILD_TESTS})
-    #include(CTest)
-    #enable_testing()
-    #add_subdirectory(${CMAKE_SOURCE_DIR}/tests-source)
+    include(CTest)
+    enable_testing()
+    add_subdirectory(${CMAKE_SOURCE_DIR}/source-tests)
 endif()

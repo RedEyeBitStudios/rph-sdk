@@ -16,7 +16,7 @@ namespace rph
 	class Exception : public std::exception
 	{
 	private:
-		std::string					message;
+		std::string					message = "<null-msg>";
 		const std::string_view		code;
 
 	public:
@@ -26,7 +26,10 @@ namespace rph
 		~Exception() override = default;
 
 		[[nodiscard]] const char* what() const noexcept override;
-		[[nodiscard]] constexpr std::string_view id() const noexcept;
+		[[nodiscard]] constexpr std::string_view id() const noexcept
+		{
+			return this->code;
+		}
 	};
 
 	template<std::array<char, 50> EXCEPTION_ID>

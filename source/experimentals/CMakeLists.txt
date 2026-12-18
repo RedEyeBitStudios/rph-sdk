@@ -1,5 +1,5 @@
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-        #errlib.cpp
+        errlib.cpp
         system_locale-gnulinux.cpp
 )
 

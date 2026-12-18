@@ -2,7 +2,6 @@
 //
 // Created by workstation on 4.09.2026.
 //
-#pragma once
 #include <stdfloat>
 #include <chrono>
 #include <cstdint>
@@ -28,5 +27,5 @@ using psize     = size_t;
 
 namespace rph
 {
-	[[nodiscard]] std::optional<std::string> env(std::string_view name);
+	[[nodiscard]] std::optional<std::string> env(const char* name);
 }

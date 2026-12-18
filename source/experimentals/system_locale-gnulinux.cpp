@@ -3,6 +3,7 @@
 //
 #ifdef __gnu_linux__
 #include <rph-experimental/system_locale.hpp>
+#include <rph/intern/fundamentals.hpp>
 #include <regex>
 #include <cstdlib>
 #include <string_view>
@@ -14,12 +15,12 @@
 
 using rph::LanguageLocale;
 
-static std::optional<std::string> getLocale(const char* c_str)
+static std::optional<std::string> getLocale(const std::string& c_str)
 {
 	// Avoid recompiling regex on every call.
 	static const std::regex re("([a-zA-Z]+)(?:[_.\\-@].*)?");
 
-	if (std::cmatch result; std::regex_match(c_str, result, re))
+	if (std::smatch result; std::regex_match(c_str, result, re))
 	{
 		if (const auto lang = result[1].str(); lang.length() > 1 && lang.length() <= 3)
 		{
@@ -47,9 +48,9 @@ LanguageLocale LanguageLocale::detect()
 
 	for (const auto& env_name : tmp_array)
 	{
-		if (const auto queried = std::getenv(env_name); queried != nullptr && !std::string_view(queried).empty())
+		if (const auto queried = rph::env(env_name); queried.has_value() && !std::string_view(queried.value()).empty())
 		{
-			if (const auto analyzed = getLocale(queried); analyzed.has_value())
+			if (const auto analyzed = getLocale(queried.value()); analyzed.has_value())
 			{
 				const auto& target = analyzed.value();
 				return LanguageLocale({target.begin(), target.end()});

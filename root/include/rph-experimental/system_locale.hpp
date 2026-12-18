@@ -19,16 +19,17 @@ namespace rph
 		constexpr LanguageLocale() = default;
 		constexpr explicit LanguageLocale(const Data& locale_str) : locale(locale_str)
 		{
+			assert(!locale_str.empty());
 			assert
 			(
 				[&locale_str] -> bool
 				{
-					return std::ranges::any_of
+					return std::ranges::none_of
 					(
 						locale_str,
 						[](const char value)
 						{
-							return !(value >= 'A' && value <= 'Z');
+							return value >= 'A' && value <= 'Z';
 						}
 					);
 				}()

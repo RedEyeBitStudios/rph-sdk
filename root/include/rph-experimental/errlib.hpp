@@ -5,6 +5,8 @@
 #include <rph/rph.hpp>
 #include <exception>
 
+#define RPH_MAKE_EXCEPTION_T(ExceptionID, ExceptionClassName) class ExceptionTemplate : public Exception { public: Exception }
+
 namespace rph
 {
 	struct IF_Exception final
@@ -12,31 +14,32 @@ namespace rph
 		std::string		pre_msg = "";
 		std::string		post_msg = "";
 	};
+	using ExceptionID = std::array<char, 50>;
 
 	class Exception : public std::exception
 	{
 	private:
-		std::string					message = "<null-msg>";
-		const std::string_view		code;
+		std::string				message = "<null-msg>";
+		const ExceptionID		code;
 
 	public:
 		Exception() = delete;
 
-		Exception(std::string_view id, const IF_Exception& info);
+		Exception(ExceptionID id, const IF_Exception& info);
 		~Exception() override = default;
 
 		[[nodiscard]] const char* what() const noexcept override;
-		[[nodiscard]] constexpr std::string_view id() const noexcept
+		[[nodiscard]] constexpr ExceptionID id() const noexcept
 		{
 			return this->code;
 		}
 	};
 
-	template<std::array<char, 50> EXCEPTION_ID>
+	template<ExceptionID EXCEPTION_ID>
 	class ExceptionTemplate : public Exception
 	{
 	public:
-		ExceptionTemplate(IF_Exception info) : Exception(std::string_view(EXCEPTION_ID.begin(), EXCEPTION_ID.end()), std::move(info)) {}
+		ExceptionTemplate(IF_Exception info) : Exception(EXCEPTION_ID, std::move(info)) {}
 		~ExceptionTemplate() override = default;
 	};
 

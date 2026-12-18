@@ -16,7 +16,7 @@ include_directories(${ROOT_DIR}/include)
 
 add_library(${CMAKE_PROJECT_NAME} STATIC)
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-        source/env.cpp
+        source/fundamentals.cpp
 )
 
 if (${BUILD_EXPERIMENTALS})

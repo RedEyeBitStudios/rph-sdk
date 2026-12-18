@@ -23,7 +23,10 @@ using psize     = size_t;
 
 #define RPH_SDK_VERSION_1_0 1
 
+#include <optional>
+#include <string>
+
 namespace rph
 {
-
+	[[nodiscard]] std::optional<std::string> env(std::string_view name);
 }

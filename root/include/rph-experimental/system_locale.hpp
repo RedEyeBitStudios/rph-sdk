@@ -2,22 +2,38 @@
 //
 // Created by cppearl on 16.12.2026.
 //
-#include <rph/rph.hpp>
-#include <array>
+#include <inplace_vector>
+#include <optional>
+#include <string>
+#include <algorithm>
+#include <cassert>
 
 namespace rph
 {
 	class LanguageLocale final
 	{
 	public:
-		using Data = std::array<char, 2>;
+		using Data = std::inplace_vector<char, 3>;
 	private:
 		Data locale = { 'e', 'n' };
 	public:
 		constexpr LanguageLocale() = default;
-		constexpr explicit LanguageLocale(Data locale_str)
+		constexpr explicit LanguageLocale(const Data& locale_str) : locale(locale_str)
 		{
-			this->locale = locale_str;
+			assert
+			(
+				[&locale_str] -> bool
+				{
+					return std::ranges::any_of
+					(
+						locale_str,
+						[](const char value)
+						{
+							return !(value >= 'A' && value <= 'Z');
+						}
+					);
+				}()
+			);
 		}
 		~LanguageLocale() = default;
 
@@ -25,14 +41,10 @@ namespace rph
 		{
 			return { this->locale.begin(), this->locale.end() };
 		}
+		[[nodiscard]] constexpr bool operator==(const LanguageLocale&) const = default;
 
 		[[nodiscard]] static LanguageLocale detect();
 	};
-
-	[[nodiscard]] constexpr bool operator==(const LanguageLocale& lhs, const LanguageLocale& rhs)
-	{
-		return static_cast<std::string>(lhs) == static_cast<std::string>(rhs);
-	}
 
 	struct E_LanguageLocales final
 	{

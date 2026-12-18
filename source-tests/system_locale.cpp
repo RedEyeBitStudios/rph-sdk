@@ -3,6 +3,7 @@
 //
 #include <rph-experimental/system_locale.hpp>
 #include <cassert>
+#include <cstdlib>
 
 int main()
 {

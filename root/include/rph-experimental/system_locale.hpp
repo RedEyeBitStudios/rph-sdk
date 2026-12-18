@@ -3,7 +3,6 @@
 // Created by cppearl on 16.12.2026.
 //
 #include <inplace_vector>
-#include <optional>
 #include <string>
 #include <algorithm>
 #include <cassert>

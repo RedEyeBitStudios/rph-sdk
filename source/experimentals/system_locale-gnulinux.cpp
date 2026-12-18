@@ -6,6 +6,10 @@
 #include <regex>
 #include <cstdlib>
 #include <string_view>
+#include <array>
+#include <optional>
+#include <ranges>
+#include <string>
 
 
 using rph::LanguageLocale;

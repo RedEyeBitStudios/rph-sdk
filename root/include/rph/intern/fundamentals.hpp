@@ -2,7 +2,6 @@
 //
 // Created by workstation on 4.09.2026.
 //
-#pragma once
 #include <stdfloat>
 #include <chrono>
 #include <cstdint>
@@ -23,3 +22,10 @@ using psize     = size_t;
 
 #define RPH_SDK_VERSION_1_0 1
 
+#include <optional>
+#include <string>
+
+namespace rph
+{
+	[[nodiscard]] std::optional<std::string> env(const char* name);
+}

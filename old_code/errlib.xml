@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<root>
+    <!-- SOURCE LANGUAGE IS PL; OTHERS ARE TARGET! -->
+    <u id="1">
+        <pl>Brakuje głównego pliku konfiguracyjnego</pl>
+        <en>Main configuration file is missing</en>
+    </u>
+    <u id="2">
+        <pl>Brakuje tłumaczenia dla indeksu</pl>
+        <en>Missing translation for index</en>
+    </u>
+    <u id="3">
+        <pl>Konfiguracja wymaga środowiska wideo, ale jest ono niedostępne</pl>
+        <en>Configuration requires video environment, but it is unavailable</en>
+    </u>
+    <u id="4">
+        <pl>Nie wystarczająca ilość pamięci</pl>
+        <en>Not enough amount of memory</en>
+    </u>
+    <u id="5">
+        <pl>Nie wystarczająca ilość pamięci wideo</pl>
+        <en>Not enough amount of video memory</en>
+    </u>
+    <u id="6">
+        <pl>Błąd debugowania API Vulkan</pl>
+        <en>API Vulkan debug error</en>
+    </u>
+    <u id="7">
+        <pl>Walidacja diagramu renderowania się nie powiodła</pl>
+        <en>Render graph validation failed</en>
+    </u>
+    <u id="8">
+        <pl>Połączenie z implementacją Vulkan się nie powiodło</pl>
+        <en>Vulkan implementation connection failed</en>
+    </u>
+    <u id="9">
+        <pl>Nie znaleziono wspieranego urządzenia graficznego</pl>
+        <en>None supported graphical device found</en>
+    </u>
+    <u id="10">
+        <pl>Nieznany błąd Vulkan API</pl>
+        <en>Unknown Vulkan API error</en>
+    </u>
+    <u id="11">
+        <pl>Nie znaleziono pliku</pl>
+        <en>File is missing</en>
+    </u>
+    <u id="12">
+        <pl>Próba utworzenia pliku się nie powiodła</pl>
+        <en>Attemption of file create failed</en>
+    </u>
+    <u id="13">
+        <pl>Próba otwarcia pliku się nie powiodła</pl>
+        <en>Attemption of file open failed</en>
+    </u>
+</root>

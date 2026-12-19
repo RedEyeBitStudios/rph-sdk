@@ -2,7 +2,7 @@
 name: documentation
 about: Documentation task.
 title: ''
-labels: DOCUMENTATION
+labels: DOCUMENTATION, ENHANCEMENT
 assignees: ''
 type: Task
 

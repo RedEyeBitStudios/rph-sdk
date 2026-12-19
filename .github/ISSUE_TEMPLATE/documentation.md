@@ -2,7 +2,7 @@
 name: documentation
 about: Documentation task.
 title: ''
-labels: DOCUMENTATION, ENHANCEMENT
+labels: DOCUMENTATION
 assignees: ''
 type: Task
 
@@ -10,6 +10,6 @@ type: Task
 
 # Documentation improvement proposition
 ## Context
-[ ] <!-- list of context -->
+- [ ] <!-- list of context -->
 ## Changes
-[ ] <!-- list of changes -->
+- [ ] <!-- list of changes -->

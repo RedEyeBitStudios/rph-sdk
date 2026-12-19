@@ -1,8 +1,8 @@
 ---
-name: Bug report
+name: bug report
 about: Create a report to help us improve
 title: B-00000000/0
-labels: QUESTIONS
+labels: ENHANCEMENT, QUESTIONS
 assignees: ''
 
 ---

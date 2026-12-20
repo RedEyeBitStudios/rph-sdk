@@ -1,8 +1,8 @@
 ---
-name: propose-class
+name: propose
 about: Use this template whenever you want propose new class within RPH SDK.
-title: Propose
-labels: propose
+title: PR-000000/0
+labels: ENHANCEMENT
 assignees: ''
 type: Feature
 

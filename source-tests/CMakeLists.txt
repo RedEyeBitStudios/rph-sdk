@@ -20,15 +20,7 @@ function(GenerateUnitTest TEST_NAME)
 endfunction()
 
 GenerateUnitTest(system_locale)
-GenerateUnitTest(errlib.locale)
-
-
-
-set_tests_properties(system_locale PROPERTIES FIXTURES_SETUP fixture-errlib.locale)
-
-set_tests_properties(errlib.locale PROPERTIES
-        FIXTURES_REQUIRED fixture-errlib.locale
-)
+GenerateUnitTest(exception)
 
 
 

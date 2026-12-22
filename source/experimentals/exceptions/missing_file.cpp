@@ -6,7 +6,11 @@
 using rph::Exception_MissingFile;
 
 template <>
-std::string Exception_MissingFile::constructMessage(std::string_view msg) const noexcept
+void Exception_MissingFile::constructMessage(std::string_view msg, std::span<char> output_buffer) const
 {
-	return std::format(Exception_MissingFile::FMT, msg, this->error_details);
+	if (!output_buffer.empty())
+	{
+		std::format_to_n(output_buffer.begin(), static_cast<int64>(output_buffer.size() - 1), FMT, msg, this->error_details);
+		output_buffer.back() = '\0';
+	}
 }

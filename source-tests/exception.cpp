@@ -6,17 +6,16 @@
 
 int main()
 {
-	const auto test0 = rph::Exception_MissingFile("true", false).id() == std::string_view("MISSING_FILE");
+	const auto test0 = rph::Exception_MissingFile("true").id() == std::string_view("MISSING_FILE");
 	assert(test0);
 
-	const auto test1 = rph::Exception_MissingFile("true", false).constructMessage("Generic message") == std::string_view("Generic message: true");
+	std::vector<char> buffer(512, '\0');
+	rph::Exception_MissingFile("true").constructMessage("Generic message", buffer);
+	const auto test1 = std::string(buffer.data()) == std::string_view("Generic message: true");
 	assert(test1);
 
-	const auto test2 = !rph::Exception_MissingFile("true", true).getStackTrace().empty();
+	const auto test2 = !rph::Exception_MissingFile("true").getStackTrace().empty();
 	assert(test2);
 
-	const auto test3 = rph::Exception_MissingFile("true", false).getStackTrace().empty();
-	assert(test3);
-
-	return !(test0 && test1 && test2 && test3);
+	return !(test0 && test1 && test2);
 }

@@ -2,7 +2,7 @@
 // Created by cppearl on 16.12.2026.
 //
 #ifdef __gnu_linux__
-#include <rph-experimental/system_locale.hpp>
+#include <../../root/include/rph/intern/system_locale.hpp>
 #include <rph/intern/fundamentals.hpp>
 #include <regex>
 #include <cstdlib>

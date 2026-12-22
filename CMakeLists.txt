@@ -17,6 +17,7 @@ include_directories(${ROOT_DIR}/include)
 add_library(${CMAKE_PROJECT_NAME} STATIC)
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
         source/fundamentals.cpp
+        source/system_locale-gnulinux.cpp
 )
 
 if (${BUILD_EXPERIMENTALS})

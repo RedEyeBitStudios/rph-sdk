@@ -1,7 +1,7 @@
 ---
 name: documentation
 about: Documentation task.
-title: ''
+title: D-00000000/0
 labels: DOCUMENTATION
 assignees: ''
 type: Task

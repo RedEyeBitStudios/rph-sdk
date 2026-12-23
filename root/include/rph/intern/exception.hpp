@@ -2,8 +2,8 @@
 //
 // Created by cppearl on 16.12.2026.
 //
+#include "fixed_string.hpp"
 #include <exception>
-#include <rph/intern/fixed_string.hpp>
 #include <string_view>
 #include <string>
 #include <stacktrace>

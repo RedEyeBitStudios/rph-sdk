@@ -18,6 +18,11 @@ add_library(${CMAKE_PROJECT_NAME} STATIC)
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
         source/fundamentals.cpp
         source/system_locale-gnulinux.cpp
+
+        source/exceptions/missing_file.cpp
+)
+target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE
+        stdc++exp
 )
 
 if (${BUILD_EXPERIMENTALS})

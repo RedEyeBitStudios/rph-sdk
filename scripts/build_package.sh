@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 BUILD_DIR="/tmp/rph_sdk-build"
 
+git fetch && git pull
+
 mkdir ${BUILD_DIR}
 cmake -S . -B ${BUILD_DIR} -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE="$(realpath .)/root/cmake/toolchains/x86_64-gnulinux.cmake"
 ninja -C ${BUILD_DIR} -f build-Debug.ninja

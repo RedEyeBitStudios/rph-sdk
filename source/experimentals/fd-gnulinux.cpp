@@ -24,7 +24,7 @@ std::expected<void, rph::Exception_FileOpenFailure> FD::open(const std::filesyst
 
 		if (mode_mask.contains(E_Mode::CREATE_ON_ACCESS))
 		{
-			open_flags |= O_CREAT;
+			open_flags |= O_CREAT | O_TRUNC;
 		}
 		if (mode_mask.contains(E_Mode::APPEND))
 		{

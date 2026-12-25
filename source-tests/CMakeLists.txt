@@ -1,8 +1,8 @@
 set(RT_DIR ${CMAKE_BINARY_DIR}/runtime-tests)
-#set(TEST_FILE_NAME "test.bin")
+set(TEST_FILE_NAME "test.bin")
 
 file(MAKE_DIRECTORY ${RT_DIR})
-#file(REMOVE ${RT_DIR}/${TEST_FILE_NAME})
+file(REMOVE ${RT_DIR}/${TEST_FILE_NAME})
 
 function(GenerateUnitTest TEST_NAME)
     message(STATUS "${TEST_NAME}")
@@ -21,12 +21,13 @@ endfunction()
 
 GenerateUnitTest(system_locale)
 GenerateUnitTest(exception)
+GenerateUnitTest(fd)
 
 
 
-#add_compile_definitions(
-#        TEST_FILE_NAME="${TEST_FILE_NAME}"
-#)
+add_compile_definitions(
+        TEST_FILE_NAME="${TEST_FILE_NAME}"
+)
 #set_tests_properties(fd.create PROPERTIES FIXTURES_SETUP fd.write-setup)
 #set_tests_properties(fd.write PROPERTIES
 #        FIXTURES_REQUIRED fd.write-setup

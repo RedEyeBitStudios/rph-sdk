@@ -9,9 +9,11 @@ include("${ROOT_DIR}/cmake/cpp.cmake")
 
 option(BUILD_TESTS "Enables building unit tests." ON)
 option(BUILD_EXPERIMENTALS "Enables building features that are not currently merged into stable branch." ON)
+option(BUILD_PACKAGE "Builds package." OFF)
 
 message(STATUS "BUILD_TESTS: ${BUILD_TESTS}")
 message(STATUS "BUILD_EXPERIMENTALS: ${BUILD_EXPERIMENTALS}")
+message(STATUS "BUILD_PACKAGE: ${BUILD_PACKAGE}")
 
 include_directories(${ROOT_DIR}/include)
 

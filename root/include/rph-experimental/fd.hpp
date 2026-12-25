@@ -40,7 +40,7 @@ namespace rph
 
 		[[nodiscard]] std::expected<void, Exception_FileOpenFailure> open(const std::filesystem::path& path, const std::flat_set<E_Mode>& mode_mask = {});
 		[[nodiscard]] std::expected<void, Exception_FileEOF> read(std::span<uint8> external_buffer) const;
-		[[nodiscard]] std::expected<void, Exception_FileWriteFailure> write(std::span<uint8> external_buffer) const;
+		[[nodiscard]] std::expected<void, Exception_FileWriteFailure> write(const std::span<const uint8> external_buffer) const;
 		void close() const;
 	};
 }

@@ -3,6 +3,7 @@ cmake_minimum_required(VERSION 3.30)
 set(ROOT_DIR ${CMAKE_SOURCE_DIR}/root)
 
 include("${ROOT_DIR}/cmake/info.cmake")
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 project(rph LANGUAGES CXX VERSION ${RPH_SDK_VERSION_MAJOR}.${RPH_SDK_VERSION_MINOR}.${RPH_SDK_VERSION_HOTFIX})
 include("${ROOT_DIR}/cmake/cpp.cmake")
 

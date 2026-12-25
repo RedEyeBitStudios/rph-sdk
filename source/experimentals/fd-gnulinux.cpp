@@ -59,7 +59,7 @@ std::expected<void, rph::Exception_FileEOF> FD::read(std::span<uint8> external_b
 	return {};
 }
 
-std::expected<void, rph::Exception_FileWriteFailure> FD::write(std::span<uint8> external_buffer) const
+std::expected<void, rph::Exception_FileWriteFailure> FD::write(const std::span<const uint8> external_buffer) const
 {
 	assert(this->mode_mask.any());
 	assert(this->handle != INVALID_H);

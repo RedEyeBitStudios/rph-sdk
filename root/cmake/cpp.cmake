@@ -8,6 +8,7 @@ set(CMAKE_DEBUG_POSTFIX _d)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 add_compile_options($<$<CONFIG:Debug>:-fanalyzer> -static-libstdc++ -static-libgcc)
+add_link_options(-static-libstdc++ -static-libgcc)
 
 message("Testing compiler C++ features...")
 include(CheckCXXSourceCompiles)

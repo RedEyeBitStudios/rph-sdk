@@ -1,17 +1,13 @@
-if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.30)
-    set(CMAKE_CXX_STANDARD 26)
-    set(CMAKE_CXX_STANDARD_REQUIRED ON)
-    set(CMAKE_CXX_EXTENSIONS ON)
+ set(CMAKE_CXX_STANDARD 26)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ set(CMAKE_CXX_EXTENSIONS ON)
 
-    set(CMAKE_C_STANDARD 23)
-    set(CMAKE_C_STANDARD_REQUIRED ON)
-else()
-    add_compile_options(-std=c++26)
-endif()
+ set(CMAKE_C_STANDARD 23)
+ set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_DEBUG_POSTFIX _d)
 
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-add_compile_options($<$<CONFIG:Debug>:-fanalyzer>)
+add_compile_options($<$<CONFIG:Debug>:-fanalyzer> -static-libstdc++ -static-libgcc)
 
 message("Testing compiler C++ features...")
 include(CheckCXXSourceCompiles)

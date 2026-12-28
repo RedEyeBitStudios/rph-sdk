@@ -30,6 +30,8 @@ if (${BUILD_EXPERIMENTALS})
     add_subdirectory("source/experimentals")
 endif()
 
+file(WRITE "${CMAKE_BINARY_DIR}/metadata" "${RPH_SDK_VERSION_MAJOR}.${RPH_SDK_VERSION_MINOR}.${RPH_SDK_VERSION_HOTFIX}-x86_64-gnulinux")
+
 if (${BUILD_TESTS})
     include(CTest)
     enable_testing()
